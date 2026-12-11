@@ -1,0 +1,33 @@
+/**
+ * Context Map da coordenação entre pedido e entrega.
+ * O arquivo pode ser aberto no ContextMapper para gerar o mapa gráfico.
+ */
+
+BoundedContext GestaoPedidos {
+  type = APPLICATION
+  domainVisionStatement = "Confirma pedidos e promete condições de entrega que podem ser cumpridas."
+  implementationTechnology = "Aplicação de pedidos"
+}
+
+BoundedContext GestaoEntregas {
+  type = APPLICATION
+  domainVisionStatement = "Planeja e executa entregas respeitando capacidade, rota e prazo."
+  implementationTechnology = "Aplicação de logística"
+}
+
+BoundedContext GestaoClientes {
+  type = APPLICATION
+  domainVisionStatement = "Mantém os dados cadastrais e de contato dos clientes."
+  implementationTechnology = "Aplicação de cadastro"
+}
+
+ContextMap PedidosEntregasParceria {
+  type = SYSTEM_LANDSCAPE
+  state = TO_BE
+
+  contains GestaoPedidos, GestaoEntregas, GestaoClientes
+
+  GestaoPedidos [P]<->[P] GestaoEntregas : CoordenacaoDaPromessaDeEntrega {
+    implementationTechnology = "Eventos de domínio e planejamento conjunto"
+  }
+}
