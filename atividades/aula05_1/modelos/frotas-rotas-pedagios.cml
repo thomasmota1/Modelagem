@@ -1,0 +1,35 @@
+/**
+ * Context Map da integração logística proposta na Atividade 05.
+ * Rotas adota o modelo de Frotas e traduz a integração com Pedágios.
+ */
+
+BoundedContext GestaoFrotas {
+  type = APPLICATION
+  domainVisionStatement = "Gerencia veiculos, motoristas, manutencao e disponibilidade operacional."
+}
+
+BoundedContext PlanejamentoRotas {
+  type = APPLICATION
+  domainVisionStatement = "Planeja trajetos de entrega considerando localizacao, recursos disponiveis e custos."
+}
+
+BoundedContext CobrancaPedagios {
+  type = SYSTEM
+  domainVisionStatement = "Fornece calculos e informacoes de pedagios segundo o modelo do sistema legado."
+  implementationTechnology = "Sistema legado de cobranca de pedagios"
+}
+
+ContextMap FrotasRotasPedagios {
+  type = SYSTEM_LANDSCAPE
+  state = TO_BE
+
+  contains GestaoFrotas, PlanejamentoRotas, CobrancaPedagios
+
+  GestaoFrotas [U]->[D,CF] PlanejamentoRotas : DisponibilidadeDosVeiculos {
+    implementationTechnology = "Interface publicada por Gestao de Frotas"
+  }
+
+  CobrancaPedagios [U]->[D,ACL] PlanejamentoRotas : EstimativaDosPedagios {
+    implementationTechnology = "Adaptador e tradutor de pedagios mantidos por Planejamento de Rotas"
+  }
+}
