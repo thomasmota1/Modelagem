@@ -79,21 +79,5 @@ O C4 organiza a comunicação da arquitetura por níveis de zoom. EventStorming 
 | C4 | Contexto e contêineres de uma aplicação de streaming. | Structurizr, Structurizr DSL, PlantUML ou Mermaid. |
 | EventStorming | Linha de eventos de um pedido desde a criação até a entrega. | Post-its, Miro ou FigJam. |
 
-### Exemplo de modelo ER simplificado
 
-```mermaid
-erDiagram
-    CLIENTE ||--o{ PEDIDO : realiza
-    RESTAURANTE ||--o{ PEDIDO : recebe
-    PEDIDO ||--|{ ITEM_PEDIDO : possui
-    ITEM_CARDAPIO ||--o{ ITEM_PEDIDO : aparece_em
-    PEDIDO ||--|| PAGAMENTO : possui
-    PEDIDO ||--o| ENTREGA : gera
-```
 
-## Observações e cuidados
-
-- As décadas são aproximações didáticas. Uma técnica pode ter sido criada no fim de uma década e popularizada na seguinte.
-- Não afirmar que DFD, ER, UML, C4 ou EventStorming resolvem todos os problemas de modelagem. Cada técnica tem escopo e limitações.
-- [PREENCHER] Inserir capturas dos modelos realmente produzidos e indicar a ferramenta usada em cada imagem.
-- [PREENCHER] Conferir com o professor se a exigência de “cada década” inclui a década de 2020 ou se o recorte deve terminar em 2000.
